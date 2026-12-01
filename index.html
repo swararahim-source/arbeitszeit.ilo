@@ -58,6 +58,7 @@ label.t{display:block;font-size:14px;color:var(--mu);margin-bottom:4px;text-alig
  <input id="nm" autocomplete="name" style="width:100%;margin-top:12px;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);min-height:50px">
  <button class="sec" id="pdf" style="width:100%;margin-top:12px"></button>
  <button class="sec" id="pdf2" style="width:100%;margin-top:8px"></button>
+ <button class="sec" id="pdf3" style="width:100%;margin-top:8px"></button>
  <button class="sec" id="bkb" style="width:100%;margin-top:8px"></button>
  <button class="sec" id="rs" style="width:100%;margin-top:8px"></button>
  <input type="file" id="rf" accept=".json,application/json" hidden>
@@ -89,7 +90,7 @@ tr:{dir:"ltr",ttl:"Çalışma Saatleri",add:"+ Çalışma saati ekle",ne:"Yeni k
 ku:{dir:"rtl",ttl:"کاتژمێرەکانی کار",add:"+ زیادکردنی کاتی کار",ne:"تۆمارێکی نوێ",ed:"دەستکاریکردن",s:"دەستپێک",e:"کۆتایی",p:"پشوو (خولەک)",pa:"+ پشوو",sv:"پاشەکەوتکردن",del:"سړینەوە",sure:"دڵنیایت؟ دووبارە دەست لێبدە",tot:"کۆی ئەم مانگە",h:"کاتژمێر",min:"خولەک",days:"ڕۆژ",cols:["بەروار","دەستپێک","کۆتایی","پشوو","ماوە"],empty:"لەم مانگەدا هیچ تۆمارێک نییە.",pdf:"دەرهێنانی PDF",hint:"",dl:"کردنەوەی PDF",bk:"پاشەکەوتکردنی پاشپەره",rs:"گەڕاندنەوەی پاشپەره",rsok:"زانیارییەکان گەڕانەوە.",rserr:"فایلەکە نەخوێندرایەوە.",rem:"تێبینی: مانگی جارێک پاشپەره پاشەکەوت بکە.",err:"کاتی دەستپێک و کۆتایی بنووسە، بۆ نموونە 0830.",rep:"ڕاپۆرتی کاتی کار",loc:"de-DE"}
 };
 T.de.dir="ltr";
-const UV={de:"Urlaub",fa:"Urlaub",tr:"İzin",ku:"Urlaub"},UVMIN=300;let uv=false,fe=false;const NF={de:"Keine Ferienwohnung-Einträge in diesem Monat.",fa:"در این ماه موردی برای Ferienwohnung ثبت نشده.",tr:"Bu ay Ferienwohnung kaydı yok.",ku:"لەم مانگەدا تۆماری Ferienwohnung نییە."};const OF={de:"ohne Ferienwohnung",fa:"بدون Ferienwohnung",tr:"Ferienwohnung hariç",ku:"بێ Ferienwohnung"},GS={de:"Gesamt",fa:"مجموع کل",tr:"Genel toplam",ku:"کۆی گشتی"};
+const UV={de:"Urlaub",fa:"Urlaub",tr:"İzin",ku:"Urlaub"},UVMIN=300;let uv=false,fe=false;const TY={de:"Art",fa:"نوع",tr:"Tür",ku:"جۆر"},H={de:"Hotel",fa:"هتل",tr:"Otel",ku:"هۆتێل"},GT={de:"Gesamt (Hotel + Ferienwohnung)",fa:"مجموع (هتل + Ferienwohnung)",tr:"Toplam (Otel + Ferienwohnung)",ku:"کۆی گشتی (هۆتێل + Ferienwohnung)"};const NF={de:"Keine Ferienwohnung-Einträge in diesem Monat.",fa:"در این ماه موردی برای Ferienwohnung ثبت نشده.",tr:"Bu ay Ferienwohnung kaydı yok.",ku:"لەم مانگەدا تۆماری Ferienwohnung نییە."};const OF={de:"ohne Ferienwohnung",fa:"بدون Ferienwohnung",tr:"Ferienwohnung hariç",ku:"بێ Ferienwohnung"},GS={de:"Gesamt",fa:"مجموع کل",tr:"Genel toplam",ku:"کۆی گشتی"};
 function applyUv(){$("fwb").classList.toggle("on",fe);$("fwb").textContent="🏠 Ferienwohnung";$("uvb").classList.toggle("on",uv);$("uvb").textContent="🏖️ "+UV[lang]+" (+5 "+T[lang].h+")";document.querySelector(".tt").hidden=uv;if(uv){$("bx").hidden=true;$("pa").hidden=true}else{const has=$("p").value!=="";$("bx").hidden=!has;$("pa").hidden=has}}
 const $=id=>document.getElementById(id),z=x=>String(x).padStart(2,"0");
 let lang="de",rows=[],last={s:"08:00",e:"16:30"},editId=null,cur="",sure=false;
@@ -112,7 +113,7 @@ function parseT(v){const d=v.replace(/\D/g,"");if(!d)return null;let h,m;if(d.le
 function tx(){
  const t=T[lang],rtl=t.dir==="rtl";
  document.documentElement.lang=lang;document.documentElement.dir=t.dir;
- $("lb").value=lang;$("ttl").textContent=t.ttl;$("add").textContent=t.add;$("ltot").textContent=t.tot;$("pdf").textContent=t.pdf;$("nm").placeholder=L[lang].nm+" (PDF)";$("pdf2").textContent=t.pdf+" – Ferienwohnung";
+ $("lb").value=lang;$("ttl").textContent=t.ttl;$("add").textContent=t.add;$("ltot").textContent=t.tot;$("pdf").textContent=t.pdf+" – "+H[lang];$("nm").placeholder=L[lang].nm+" (PDF)";$("pdf2").textContent=t.pdf+" – Ferienwohnung";$("pdf3").textContent=t.pdf+" – "+H[lang]+" + Ferienwohnung";
  $("bkb").textContent=t.bk;$("rs").textContent=t.rs;$("ls").textContent=t.s;$("le").textContent=t.e;$("lp").textContent=t.p;$("pa").textContent=t.pa;$("sv").textContent=t.sv;
  $("mp").textContent=$("dp").textContent=rtl?"›":"‹";$("mx").textContent=$("dn").textContent=rtl?"‹":"›";
  render();showDate();
@@ -124,7 +125,7 @@ function render(){
  const sum=list.reduce((a,r)=>a+dur(r),0);
  const fs=list.filter(r=>r.f).reduce((a,r)=>a+dur(r),0),ms=sum-fs;$("tot").textContent=hm(ms);
  $("dec").textContent="= "+(ms/60).toFixed(2)+" "+t.h+" · "+new Set(list.filter(r=>!r.f).map(r=>r.d)).size+" "+t.days;
- $("fw").textContent=fs?"Ferienwohnung: "+hm(fs)+" · "+GS[lang]+": "+hm(sum):"";$("ltot").textContent=t.tot+(fs?" ("+OF[lang]+")":"");
+ $("fw").textContent=fs?H[lang]+": "+hm(ms)+" · Ferienwohnung: "+hm(fs)+" · "+GS[lang]+": "+hm(sum):"";$("ltot").textContent=t.tot+" – "+H[lang];
  $("lst").innerHTML=list.length?list.map(r=>{const d=dt(r.d);
   return "<div class='it' data-i='"+r.id+"'><div class='dd'><b>"+d.getDate()+"</b><span>"+lf(d,{weekday:"short"})+"</span></div><div class='mid'><div class='tm' dir='ltr'>"+(r.u?"🏖️ "+UV[lang]:r.s+" – "+r.e)+(r.f?" <span class='bd'>Ferienwohnung</span>":"")+"</div>"+(r.p?"<div class='mu'>"+t.cols[3]+" "+r.p+" "+t.min+"</div>":"")+"</div><div class='du'>"+hm(dur(r))+"</div></div>"}).join("")
   :"<div class='empty'>"+t.empty+"</div>";
@@ -147,7 +148,7 @@ $("dp").onclick=()=>shift(-1);$("dn").onclick=()=>shift(1);
 $("d").onchange=()=>{if($("d").value){cur=$("d").value;showDate()}};
 $("add").onclick=()=>openSheet(null);
 $("bk").onclick=closeSheet;
-$("uvb").onclick=()=>{uv=!uv;if(uv)fe=false;applyUv()};$("fwb").onclick=()=>{fe=!fe;if(fe)uv=false;applyUv()};$("pdf").onclick=()=>doPdf(false);$("pdf2").onclick=()=>doPdf(true);
+$("uvb").onclick=()=>{uv=!uv;if(uv)fe=false;applyUv()};$("fwb").onclick=()=>{fe=!fe;if(fe)uv=false;applyUv()};$("pdf").onclick=()=>doPdf(false);$("pdf2").onclick=()=>doPdf(true);$("pdf3").onclick=()=>doPdf("all");
 $("lst").onclick=ev=>{const i=ev.target.closest(".it");if(i)openSheet(+i.dataset.i)};
 $("pa").onclick=()=>{$("bx").hidden=false;$("pa").hidden=true;$("p").focus()};
 $("sv").onclick=()=>{
@@ -168,11 +169,11 @@ tr:{nm:"Ad Soyad",mo:"Ay",td:"çalışılan gün",s1:"Çalışan imzası",s2:"İ
 ku:{nm:"ناو",mo:"مانگ",td:"ڕۆژی کار",s1:"واژۆی کارمەند",s2:"واژۆی خاوەنکار",pg:"لاپەڕە",cr:"بەرواری دروستکردن"}};
 function makePdf(fw){
  const t=T[lang],l=L[lang],m=$("m").value,rtl=t.dir==="rtl";
- const list=rows.filter(r=>r.d.startsWith(m)&&!!r.f===!!fw).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
- const sum=list.reduce((a,r)=>a+dur(r),0),nm=($("nm").value||"").trim(),days=new Set(list.map(r=>r.d)).size;
- const W=1240,H=1754,mg=90,rh=50,per=16,off=[0,250,410,570,730],F="-apple-system,Helvetica,Arial,sans-serif",NAVY="#1f3a5f",ZEB="#f1f4f9";
+ const list=rows.filter(r=>r.d.startsWith(m)&&(fw==="all"||!!r.f===!!fw)).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
+ const sum=list.reduce((a,r)=>a+dur(r),0),nm=($("nm").value||"").trim(),days=new Set(list.map(r=>r.d)).size,mine=rows.filter(r=>r.d.startsWith(m)),hT=mine.filter(r=>!r.f).reduce((a,r)=>a+dur(r),0),fT=mine.filter(r=>r.f).reduce((a,r)=>a+dur(r),0);
+ const W=1240,H=1754,mg=90,rh=50,per=16,off=fw==="all"?[0,205,340,475,610,860]:[0,250,410,570,730],F="-apple-system,Helvetica,Arial,sans-serif",NAVY="#1f3a5f",ZEB="#f1f4f9";
  const pages=Math.max(1,Math.ceil(list.length/per)),imgs=[];
- const mon=lf(dt(m+"-01"),{month:"long",year:"numeric"}),title=(fw?"Ferienwohnung – ":"")+t.rep;
+ const mon=lf(dt(m+"-01"),{month:"long",year:"numeric"}),title=(fw==="all"?H[lang]+" + Ferienwohnung":fw?"Ferienwohnung":H[lang])+" – "+t.rep;
  const now=new Date(),cd=z(now.getDate())+"."+z(now.getMonth()+1)+"."+now.getFullYear();
  for(let p=0;p<pages;p++){
   const c=document.createElement("canvas");c.width=W;c.height=H;
@@ -187,23 +188,24 @@ function makePdf(fw){
   L1(l.nm,24,270,"24px "+F,"#6b7585");L1(nm||"—",24,322,"bold 36px "+F,"#111",480);
   L1(l.mo,590,270,"24px "+F,"#6b7585");L1(mon,590,322,"bold 36px "+F,"#111",440);
   x.fillStyle=NAVY;x.fillRect(mg,395,W-2*mg,60);
-  t.cols.forEach((h,i)=>L1(h,off[i]+16,435,"bold 26px "+F,"#fff"));
+  (fw==="all"?t.cols.concat([TY[lang]]):t.cols).forEach((h,i)=>L1(h,off[i]+16,435,"bold 26px "+F,"#fff"));
   const part=list.slice(p*per,p*per+per),n=Math.max(1,part.length);
   part.forEach((r,i)=>{
    const yy=455+i*rh;
    if(i%2){x.fillStyle=ZEB;x.fillRect(mg,yy,W-2*mg,rh)}
-   (r.u?[fd(r.d),UV[lang],"","",hm(dur(r))]:[fd(r.d),r.s,r.e,(r.p||0)+" min",hm(dur(r))]).forEach((v,j)=>L1(v,off[j]+16,yy+34,(j===4?"bold ":"")+"27px "+F,"#111"));
+   (r.u?[fd(r.d),UV[lang],"","",hm(dur(r))]:[fd(r.d),r.s,r.e,(r.p||0)+" min",hm(dur(r))]).concat(fw==="all"?[r.f?"Ferienwohnung":H[lang]]:[]).forEach((v,j)=>L1(v,off[j]+16,yy+34,(j===4?"bold ":"")+(j===5?"23px ":"27px ")+F,"#111"));
    x.fillStyle="#dde3ec";x.fillRect(mg,yy+rh-1,W-2*mg,1);
   });
   if(!list.length)L1(t.empty,16,455+34,"27px "+F,"#6b7585");
   const yE=455+n*rh;x.fillStyle=NAVY;x.fillRect(mg,yE,W-2*mg,3);
   if(p===pages-1){
    const y0=yE+40;
-   x.fillStyle="#e8f0fb";x.fillRect(mg,y0,W-2*mg,150);x.fillStyle=NAVY;x.fillRect(rtl?W-mg-8:mg,y0,8,150);
-   L1(t.tot,28,y0+55,"26px "+F,"#35507a",520);
-   L1(days+" "+l.td,28,y0+110,"24px "+F,"#6b7585",520);
-   R1(hm(sum),y0+78,"bold 46px "+F,NAVY,28);
-   R1("= "+(sum/60).toFixed(2)+" "+t.h,y0+122,"26px "+F,"#35507a",28);
+   x.fillStyle="#e8f0fb";x.fillRect(mg,y0,W-2*mg,200);x.fillStyle=NAVY;x.fillRect(rtl?W-mg-8:mg,y0,8,200);
+   L1(H[lang],28,y0+48,"27px "+F,"#35507a",520);R1(hm(hT),y0+48,"bold 27px "+F,"#111",28);
+   L1("Ferienwohnung",28,y0+94,"27px "+F,"#35507a",520);R1(hm(fT),y0+94,"bold 27px "+F,"#111",28);
+   x.fillStyle="#9fb3d1";x.fillRect(mg+28,y0+114,W-2*mg-56,2);
+   L1(GT[lang],28,y0+154,"bold 27px "+F,NAVY,560);R1(hm(hT+fT),y0+154,"bold 27px "+F,NAVY,28);
+   R1("= "+((hT+fT)/60).toFixed(2)+" "+t.h,y0+186,"22px "+F,"#35507a",28);
    const ys=H-230;LN(0,440,ys);LN(580,440,ys);
    L1(l.s1,0,ys+42,"22px "+F,"#6b7585",440);L1(l.s2,580,ys+42,"22px "+F,"#6b7585",440);
   }
@@ -235,9 +237,9 @@ function makePdf(fw){
 }
 async function doPdf(fw){
  const t=T[lang],m=$("m").value;$("hint").textContent="";
- if(fw&&!rows.some(r=>r.f&&r.d.startsWith(m))){$("hint").textContent=NF[lang];return}
+ if(fw===true&&!rows.some(r=>r.f&&r.d.startsWith(m))){$("hint").textContent=NF[lang];return}
  let blob;try{blob=makePdf(fw)}catch(e){$("hint").textContent="PDF error: "+e.message;return}
- const name=(fw?"Ferienwohnung-":"Arbeitszeit-")+m+".pdf";
+ const name=(fw==="all"?"Hotel-Ferienwohnung-":fw?"Ferienwohnung-":"Hotel-")+m+".pdf";
  const file=new File([blob],name,{type:"application/pdf"});
  try{
   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}
