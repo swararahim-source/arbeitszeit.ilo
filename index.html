@@ -243,7 +243,7 @@ function makePdf(fw){
   const a=3+3*i,cs="q 595 0 0 842 0 0 cm /Im0 Do Q";
   obj(a,[en("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 "+(a+2)+" 0 R >> >> /Contents "+(a+1)+" 0 R >>")]);
   obj(a+1,[en("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream")]);
-  obj(a+2,[en("<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+u.length+" >>\nstream\n"),u,en("\nendstream")]);
+  obj(a+2,[en("<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+PH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+u.length+" >>\nstream\n"),u,en("\nendstream")]);
  });
  const N=2+3*pages,xr=len;
  let s="xref\n0 "+(N+1)+"\n0000000000 65535 f \n";
