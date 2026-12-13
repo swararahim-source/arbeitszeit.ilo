@@ -188,13 +188,13 @@ function makePdf(fw){
  const t=T[lang],l=L[lang],m=$("m").value,rtl=t.dir==="rtl";
  const list=rows.filter(r=>r.d.startsWith(m)&&(fw==="all"||!!r.f===!!fw)).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
  const sum=list.reduce((a,r)=>a+dur(r),0),nm=($("nm").value||"").trim(),days=new Set(list.map(r=>r.d)).size,mine=rows.filter(r=>r.d.startsWith(m)),hT=mine.filter(r=>!r.f).reduce((a,r)=>a+dur(r),0),fT=mine.filter(r=>r.f).reduce((a,r)=>a+dur(r),0);
- const W=1240,H=1754,mg=90,rh=50,per=16,off=fw==="all"?[0,205,340,475,610,860]:[0,250,410,570,730],F="-apple-system,Helvetica,Arial,sans-serif",NAVY="#1f3a5f",ZEB="#f1f4f9";
+ const W=1240,PH=1754,mg=90,rh=50,per=16,off=fw==="all"?[0,205,340,475,610,860]:[0,250,410,570,730],F="-apple-system,Helvetica,Arial,sans-serif",NAVY="#1f3a5f",ZEB="#f1f4f9";
  const pages=Math.max(1,Math.ceil(list.length/per)),imgs=[];
  const mon=lf(dt(m+"-01"),{month:"long",year:"numeric"}),title=(fw==="all"?H[lang]+" + Ferienwohnung":fw?"Ferienwohnung":H[lang])+" – "+t.rep;
  const now=new Date(),cd=z(now.getDate())+"."+z(now.getMonth()+1)+"."+now.getFullYear();
  for(let p=0;p<pages;p++){
-  const c=document.createElement("canvas");c.width=W;c.height=H;
-  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.direction=rtl?"rtl":"ltr";
+  const c=document.createElement("canvas");c.width=W;c.height=PH;
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,PH);x.direction=rtl?"rtl":"ltr";
   const X=o=>rtl?W-mg-o:mg+o,A=rtl?"right":"left",B=rtl?"left":"right";
   const L1=(s,o,y,f,col,mw)=>{x.font=f;x.fillStyle=col;x.textAlign=A;x.fillText(s,X(o),y,mw)};
   const R1=(s,y,f,col,pd)=>{x.font=f;x.fillStyle=col;x.textAlign=B;x.fillText(s,rtl?mg+(pd||0):W-mg-(pd||0),y)};
@@ -223,12 +223,12 @@ function makePdf(fw){
    x.fillStyle="#9fb3d1";x.fillRect(mg+28,y0+114,W-2*mg-56,2);
    L1(GT[lang],28,y0+154,"bold 27px "+F,NAVY,560);R1(hm(hT+fT),y0+154,"bold 27px "+F,NAVY,28);
    R1("= "+((hT+fT)/60).toFixed(2)+" "+t.h,y0+186,"22px "+F,"#35507a",28);
-   const ys=H-230;LN(0,440,ys);LN(580,440,ys);
+   const ys=PH-230;LN(0,440,ys);LN(580,440,ys);
    L1(l.s1,0,ys+42,"22px "+F,"#6b7585",440);L1(l.s2,580,ys+42,"22px "+F,"#6b7585",440);
   }
-  x.fillStyle="#c8d0dc";x.fillRect(mg,H-110,W-2*mg,1);
-  L1(l.cr+": "+cd,0,H-66,"22px "+F,"#8a93a3");
-  R1(l.pg+" "+(p+1)+" / "+pages,H-66,"22px "+F,"#8a93a3");
+  x.fillStyle="#c8d0dc";x.fillRect(mg,PH-110,W-2*mg,1);
+  L1(l.cr+": "+cd,0,PH-66,"22px "+F,"#8a93a3");
+  R1(l.pg+" "+(p+1)+" / "+pages,PH-66,"22px "+F,"#8a93a3");
   const bb=atob(c.toDataURL("image/jpeg",0.92).split(",")[1]),u=new Uint8Array(bb.length);
   for(let i=0;i<bb.length;i++)u[i]=bb.charCodeAt(i);
   imgs.push(u);
