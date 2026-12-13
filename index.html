@@ -47,13 +47,30 @@ label.t{display:block;font-size:14px;color:var(--mu);margin-bottom:4px;text-alig
 #err{color:var(--rd);font-size:14px;margin-top:8px;text-align:center}
 .on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
 .bd{font-size:12px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}
+
+body{background:linear-gradient(180deg,#e9effa 0,var(--bg) 320px) no-repeat,var(--bg)}
+h1{font-weight:700;letter-spacing:-.4px}
+.card{border:0;border-radius:20px;box-shadow:0 4px 18px rgba(20,40,80,.08)}
+.sumcard{background:linear-gradient(135deg,#1f3a5f 0%,#2f6fdb 100%);color:#fff;padding:20px}
+.sumcard .mu{color:rgba(255,255,255,.82)}
+.sumcard #tot{font-size:42px;font-weight:800;letter-spacing:-.5px;margin:6px 0 4px}
+.sumcard #fw{font-size:14px;color:rgba(255,255,255,.9);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22)}
+.sumcard #fw b{font-weight:600}
+.sumcard button.sec{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.sumcard input{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.it{border-radius:12px;padding:12px 8px;margin:0 -8px;transition:background .15s}
+.it:active{background:var(--bg)}
+.du{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:15px}
+.bar button{box-shadow:0 6px 18px rgba(10,132,255,.35);border-radius:16px}
+button{transition:transform .08s}button:active{transform:scale(.97)}
+.dd{background:var(--bg);border-radius:12px;padding:6px 0}
 </style></head>
 <body><main>
 <header><h1 id="ttl"></h1>
-<select id="lb" aria-label="Language" style="font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)"><option value="de">Deutsch</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="ku">کوردی</option></select></header>
+<select id="lb" aria-label="Language" style="font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)"><option value="de">Deutsch</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="hr">Hrvatski</option><option value="ku">کوردی</option></select></header>
 <div class="mn"><button class="ar" id="mp"></button><b id="ml"></b><button class="ar" id="mx"></button></div>
 <input type="hidden" id="m">
-<div class="card">
+<div class="card sumcard">
  <div class="mu" id="ltot"></div><div class="tot" id="tot"></div><div class="mu" id="dec"></div><div class="mu" id="fw" style="margin-top:6px"></div>
  <input id="nm" autocomplete="name" style="width:100%;margin-top:12px;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);min-height:50px">
  <button class="sec" id="pdf" style="width:100%;margin-top:12px"></button>
@@ -123,9 +140,9 @@ function render(){
  $("ml").textContent=lf(y,{month:"long",year:"numeric"});
  const list=rows.filter(r=>r.d.startsWith(m)).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
  const sum=list.reduce((a,r)=>a+dur(r),0);
- const fs=list.filter(r=>r.f).reduce((a,r)=>a+dur(r),0),ms=sum-fs;$("tot").textContent=hm(ms);
- $("dec").textContent="= "+(ms/60).toFixed(2)+" "+t.h+" · "+new Set(list.filter(r=>!r.f).map(r=>r.d)).size+" "+t.days;
- $("fw").textContent=fs?H[lang]+": "+hm(ms)+" · Ferienwohnung: "+hm(fs)+" · "+GS[lang]+": "+hm(sum):"";$("ltot").textContent=t.tot+" – "+H[lang];
+ const fs=list.filter(r=>r.f).reduce((a,r)=>a+dur(r),0),ms=sum-fs;$("tot").textContent=hm(sum);
+ $("dec").textContent="= "+(sum/60).toFixed(2)+" "+t.h+" · "+new Set(list.filter(r=>!r.f).map(r=>r.d)).size+" "+t.days;
+ $("fw").innerHTML=(fs?"<span>"+H[lang]+": <b>"+hm(ms)+"</b></span> &nbsp;·&nbsp; <span>Ferienwohnung: <b>"+hm(fs)+"</b></span>":"<span>"+H[lang]+": <b>"+hm(ms)+"</b></span>");
  $("lst").innerHTML=list.length?list.map(r=>{const d=dt(r.d);
   return "<div class='it' data-i='"+r.id+"'><div class='dd'><b>"+d.getDate()+"</b><span>"+lf(d,{weekday:"short"})+"</span></div><div class='mid'><div class='tm' dir='ltr'>"+(r.u?"🏖️ "+UV[lang]:r.s+" – "+r.e)+(r.f?" <span class='bd'>Ferienwohnung</span>":"")+"</div>"+(r.p?"<div class='mu'>"+t.cols[3]+" "+r.p+" "+t.min+"</div>":"")+"</div><div class='du'>"+hm(dur(r))+"</div></div>"}).join("")
   :"<div class='empty'>"+t.empty+"</div>";
@@ -269,5 +286,12 @@ try{const b=+localStorage.getItem("az_bk")||0;if(rows.length&&Date.now()-b>30*86
 try{$("nm").value=localStorage.getItem("az_name")||""}catch(e){}
 $("nm").oninput=()=>{try{localStorage.setItem("az_name",$("nm").value)}catch(e){}};
 $("m").value=ymd(new Date()).slice(0,7);
+
+T.hr={dir:"ltr",ttl:"Radno vrijeme",add:"+ Unesi radno vrijeme",ne:"Novi unos",ed:"Uredi unos",s:"Početak",e:"Kraj",p:"Pauza (min.)",pa:"+ Pauza",sv:"Spremi",del:"Obriši",sure:"Sigurno? Dodirni ponovo",tot:"Ukupno ovaj mjesec",h:"h",min:"min",days:"dana",cols:["Datum","Početak","Kraj","Pauza","Trajanje"],empty:"Nema unosa za ovaj mjesec.",pdf:"Izvezi PDF",hint:"",dl:"Otvori PDF",err:"Unesi početak i kraj, npr. 0830.",rep:"Izvještaj o radnom vremenu",loc:"hr-HR",bk:"Spremi sigurnosnu kopiju",rs:"Vrati sigurnosnu kopiju",rsok:"Podaci su vraćeni.",rserr:"Datoteka se nije mogla pročitati.",rem:"Savjet: spremi sigurnosnu kopiju jednom mjesečno."};
+UV.hr="Odmor";
+OF.hr="bez Ferienwohnung";GS.hr="Ukupno";
+NF.hr="Nema unosa Ferienwohnung u ovom mjesecu.";
+H.hr="Hotel";GT.hr="Ukupno (Hotel + Ferienwohnung)";TY.hr="Vrsta";
+L.hr={nm:"Ime",mo:"Mjesec",td:"radnih dana",s1:"Potpis zaposlenika",s2:"Potpis poslodavca",pg:"Stranica",cr:"Izrađeno"};
 tx();
 </script></body></html>
